@@ -30,7 +30,9 @@ class DatabaseConnector:
         self.inspector = inspect(self.engine)
 
     def get_table_names(self) -> List[str]:
-        return self.inspector.get_table_names()
+        res = self.inspector.get_table_names()
+        logging.info("Found tables: %s", res)
+        return res
 
     def get_ddl(self, table_name: str, schema: str | None = None) -> str:
         metadata = MetaData()

@@ -111,5 +111,16 @@ def db_get_table_comment(table_name: str):
     return conn.get_table_comment(table_name)
 
 
+@mcp.tool
+def db_insert_record(table_name: str, record: dict):
+    """Insert a record into a table."""
+    conn = get_connector()
+    try:
+        conn.insert_record(table_name, record)
+        return {"status": "success"}
+    except SQLAlchemyError as exc:
+        return {"error": str(exc)}
+
+
 def main():
     mcp.run(transport="http", port=int(port))
